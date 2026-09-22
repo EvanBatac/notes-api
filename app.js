@@ -1,12 +1,21 @@
 import express from "express";
 import dotenv from "dotenv";
+import cors from "cors";
 import authRoutes from "./routes/authRoutes.js";
 import noteRoutes from "./routes/noteRoutes.js";
 dotenv.config();
+
 const app = express();
+app.use(express.json());
+
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    methods: ["GET", "POST", "PATCH", "DELETE"],
+  }),
+);
 
 const port = Number(process.env.PORT);
-app.use(express.json());
 
 //notes routes
 app.use("/auth", authRoutes);
