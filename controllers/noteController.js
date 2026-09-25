@@ -2,7 +2,9 @@ import pool from "../db.js";
 
 export const getNotes = async (req, res, next) => {
   try {
-    const [rows] = await pool.query("SELECT * FROM notes");
+    const [rows] = await pool.query("SELECT * FROM notes WHERE user_id = ?", [
+      req.user.id,
+    ]);
     res.status(200).json({
       success: true,
       data: rows,
@@ -49,6 +51,12 @@ export const createNote = async (req, res, next) => {
     res.status(201).json({
       success: true,
       message: "Note created successfully",
+      data: {
+        id: result.insertId,
+        title,
+        content,
+        user_id: req.user.id,
+      },
     });
   } catch (error) {
     next(error);
